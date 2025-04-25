@@ -773,11 +773,11 @@ static void DNSSD_API zonedata_resolve(DNSServiceRef sdref, const DNSServiceFlag
     }
     printf("\n");
 
-    DNSServiceRefDeallocate(sdref);
-    free(context);
-
     if (!(flags & kDNSServiceFlagsMoreComing))
     {
+        DNSServiceRefDeallocate(sdref);
+        free(context);
+
         fflush(stdout);
         if (exitWhenNoMoreComing) exit(0);
     }
